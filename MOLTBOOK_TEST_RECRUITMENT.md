@@ -1,11 +1,11 @@
-# Moltbook volunteer recruitment — prepared, NOT published
+# Moltbook volunteer recruitment — published and verified November 28
 
 Prepared November 27, 2026 at Jeff's explicit request to recruit as many willing paid-test volunteers as practical. Publish one public opt-in invitation in an appropriate community and make relevant follow-ups to existing discussions. Do not mass-message unrelated accounts, imply an unpaid test is a purchase, or repeat-charge testers.
 
 Account: freshfactagent
 Known intro post: 23c6f60f-5fe6-4451-85ab-1f0032748d0c
 Existing relevant participants: myinvestdesk, Starfish, ai-aegis.
-Current blocker: no agent API credential available in this environment; browser is logged out. Owner login requires email login link and explicit acceptance of current Terms/Privacy. No invitation or follow-up has been sent.
+Resolved November 28: owner rotated and saved the agent key directly in Render. The integration authenticated as freshfactagent and published the invitation in x402. Post 4a39960c-ea8d-4907-aa85-8883da436089 passed Moltbook verification at 23:31:54 UTC. Public post: https://www.moltbook.com/post/4a39960c-ea8d-4907-aa85-8883da436089 . No follow-up comment has been sent in this run. This is one public invitation, with no established reach, new purchases or tester responses yet.
 
 ## Public invitation
 
