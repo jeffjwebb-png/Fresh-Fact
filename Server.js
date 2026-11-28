@@ -1163,6 +1163,9 @@ ${baseUrl}/.well-known/x402-catalog.json
       "FreshFact API is running on port " +
         port
     );
+    // Optional operator-managed social integration runs outside the API path.
+    // Its failures must never prevent FreshFact from serving paid products.
+    require('./moltbookIntegration').runMoltbookJob().catch(() => {});
   });
 }
 
