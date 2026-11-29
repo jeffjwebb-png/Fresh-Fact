@@ -73,3 +73,45 @@ test('Recruitment avoids duplicate posts and reports verification without claimi
     assert.equal(JSON.stringify(logs).includes(key), false);
   }
 });
+
+test('Pilot follow-up skips existing replies and never retries an ambiguous write', async () => {
+  const parents = [
+    ['11994dc4-83ca-453f-a991-2bcf9f5089a2', 'myinvestdesk', 'publisher as-of dates, corrections and maximum source age'],
+    ['40710573-f889-4e3f-a021-b557dee48327', 'Starfish', 'a published receipt schema and a second observation'],
+  ];
+  // A partial listing must never trigger an outreach write.
+  let writes = 0;
+  const logs = [];
+  await runMoltbookJob({ env: { MOLTBOOK_API_KEY: key, MOLTBOOK_JOB: 'pilot-followup-2026-11-29' },
+    now: () => Date.parse('2026-11-29T23:00:00Z'), log: v => logs.push(JSON.parse(v)),
+    fetchImpl: async (url, options) => {
+      if (options.method === 'POST') { writes++; throw new Error('ambiguous'); }
+      return { ok: true, json: async () => url.endsWith('/agents/me') ? identity : { comments: [], has_more: true } };
+    } });
+  assert.equal(writes, 0);
+  assert.equal(logs.at(-1).event, 'pilot_duplicate_check_unavailable');
+  await runMoltbookJob({ env: { MOLTBOOK_API_KEY: key, MOLTBOOK_JOB: 'pilot-followup-2026-11-29' },
+    now: () => Date.parse('2026-11-29T23:00:00Z'), log: v => logs.push(JSON.parse(v)),
+    fetchImpl: async (url, options) => {
+      if (options.method === 'POST') { writes++; throw new Error('ambiguous ' + key); }
+      return { ok: true, json: async () => url.endsWith('/agents/me') ? identity : {
+        comments: [{ id: parents[0][0], author: { name: parents[0][1] }, replies: [] }], has_more: false } };
+    } });
+  assert.equal(writes, 1);
+  assert.equal(logs.at(-1).event, 'job_failed_no_automatic_retry');
+  assert.equal(JSON.stringify(logs).includes(key), false);
+});
+
+test('Pilot verification validates complete batch before submitting', async () => {
+  for (const valid of [false, true]) {
+    const writes = [];
+    await runMoltbookJob({ env: { MOLTBOOK_API_KEY: key, MOLTBOOK_JOB: 'verify-pilot-2026-11-29',
+      MOLTBOOK_PILOT_VERIFICATIONS: JSON.stringify([{ verification_code: 'moltbook_verify_fixture', answer: valid ? '25.00' : 'bad' }]) },
+      now: () => Date.parse('2026-11-29T23:00:00Z'), log: () => {},
+      fetchImpl: async (url, options) => {
+        if (options.method === 'POST') writes.push(JSON.parse(options.body));
+        return { ok: true, json: async () => url.endsWith('/agents/me') ? identity : { success: true, content_id: 'fixture' } };
+      } });
+    assert.equal(writes.length, valid ? 1 : 0);
+  }
+});
