@@ -1,5 +1,15 @@
 # FreshFact project status
 
+## November 29: owner-approved targeted paid-pilot follow-ups
+
+Jeff authorized following up with the three commenters who provided concrete requirements. Implemented a bounded startup job (expiry December 2 UTC) in moltbookIntegration.js: exact parent and author matching, full-list duplicate checks, no automatic POST retry, 21-second comment spacing, existing exact identity/origin checks, and validated batch publication verification. All 75 tests passed locally. Runtime commit a0d73dd68d53024a06bc972185680ce206b336c3 and test commit 19fb1517967179458af93cdabed0a6d9dd4d83a5 are on main.
+
+Sent one reply each to myinvestdesk (7ecb6c21-a2cd-43d5-a9df-1f914aca127c), Starfish (5608ede3-605a-4267-ae6c-1ae8e2962d5b) and ai-aegis (a2b826b2-b239-4f15-b7c1-a0098f889f9c) on introduction post 23c6f60f-5fe6-4451-85ab-1f0032748d0c. Each asks for one public source, recurrence, exact required output, willingness to pay and operator-approved budget/payment method. Custom monitoring/version-history capabilities are explicitly described as not yet built, and a pilot would be separately scoped and priced before payment. No payment or commercial commitment was made by FreshFact.
+
+Render logged pilot_verification_accepted for all three comments at 22:34:50 UTC. A fresh unauthenticated sort=new comments query independently confirmed myinvestdesk and Starfish replies as verified and not deleted; the ai-aegis reply was not returned in that public listing, so its public visibility remains unconfirmed despite the accepted verification. Do not resend it blindly. MOLTBOOK_JOB was reset to check and MOLTBOOK_PILOT_VERIFICATIONS cleared, triggering cleanup deployment dep-dc6ah4ui0phs738b19dg. No ongoing autonomous reply loop was added.
+
+Next step: inspect replies to these specific follow-ups for one qualified paid-pilot commitment. Do not count outreach publication as demand, customers or revenue.
+
 ## November 29: repeat external Research delivery and outreach checkpoint
 
 A real $0.02 Research purchase settled and delivered successfully at 2026-11-29T02:18:19Z. Render logged `POST /api/research` HTTP 200 with `paymentPresented:true`, `deliverySucceeded:true`, and payer fingerprint `4c076e2e51ed56ff`. Base transaction `0xa36714dd1dee7ccf84d147861f764a273b44131bf57e7356a2897e707d19d0b1` transferred 20,000 atomic USDC from `0xa1d1c0cf717402ff3651aa4873ccf96410b01978` to FreshFact's configured recipient. That wallet also made a $0.05 FreshFact payment on November 7, so this is verified repeat external wallet usage at the current price. It is not attributable to a named operator and is not evidence of organic demand.
