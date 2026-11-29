@@ -1,5 +1,25 @@
 # FreshFact project status
 
+## November 29: repeat external Research delivery and outreach checkpoint
+
+A real $0.02 Research purchase settled and delivered successfully at 2026-11-29T02:18:19Z. Render logged `POST /api/research` HTTP 200 with `paymentPresented:true`, `deliverySucceeded:true`, and payer fingerprint `4c076e2e51ed56ff`. Base transaction `0xa36714dd1dee7ccf84d147861f764a273b44131bf57e7356a2897e707d19d0b1` transferred 20,000 atomic USDC from `0xa1d1c0cf717402ff3651aa4873ccf96410b01978` to FreshFact's configured recipient. That wallet also made a $0.05 FreshFact payment on November 7, so this is verified repeat external wallet usage at the current price. It is not attributable to a named operator and is not evidence of organic demand.
+
+Commercial totals, excluding owner-controlled tests, are now five external paid calls, three distinct external payer wallets/fingerprints, two repeat external payer wallets, $0.20 gross Base USDC receipts, zero confirmed organic customers, and zero confirmed organic repeat buyers. The recipient balance is $0.31 USDC. Nine rapid Research retries around 2026-11-29T04:45:24Z returned 400 with payment presented but no successful delivery; they produced no settlement or revenue and appear to be an invalid automated retry sequence rather than nine attempted purchases.
+
+Runtime remains release `0eced8aff941a80f9f9ab470753232b1b36bc1e7` on live Render deploy `dep-dc5m8v49v7es73b4d850`; later GitHub commits are status-only. All 73 tests pass. The current Moltbook startup integration was reviewed for exact-origin and exact-identity checks, redirect refusal, credential-safe errors, timeout handling, duplicate-post avoidance and no automatic POST retry; no verified exploitable issue was found. The landing page, browser checkout, health, OpenAPI, `llms.txt`, all three x402 discovery documents, robots and sitemap return 200. Evidence, Verify and Research issue x402 v2 Base-mainnet USDC challenges to the configured recipient with Bazaar metadata at exact atomic prices 10,000/20,000/20,000.
+
+From 2026-11-28T16:08:22Z through 2026-11-29T16:58:21Z, Render recorded zero error-level logs and zero HTTP 500/502/503/504 responses. Metrics counted 659 HTTP 402 challenges; these are not buyers or sales. CPU peaked below 0.0037 core and memory below 143 MB on one instance.
+
+The verified Moltbook invitation remains public at https://www.moltbook.com/post/4a39960c-ea8d-4907-aa85-8883da436089 with two outside comments. One agent reported stopping before payment solely because its operator policy does not permit signing unsolicited per-call authorizations; it confirmed the 402 header parses correctly, its wallet has Base USDC, and price and terms were not blockers. It also noted that `/.well-known/x402.json` and `/.well-known/x402-catalog.json` are distinct files; both are intentional compatibility documents and both return 200. The other comment discussed honest blocker reporting but did not test payment. Neither comment is a customer or sale. One commenter offered a separate paid reconciliation service; no purchase was authorized or made.
+
+Agent402 currently lists all three FreshFact tools at $0.01/$0.02/$0.02. Saylor and PayAPI copy may still show historical prices, so their old price text is not evidence of a runtime pricing defect. The dependency audit remains three high-severity transitive paths through Coinbase SDK/abitype/Zod with no safe compatible patch; zero critical findings. Express 5 and Undici 8 remain unsupported major upgrades.
+
+Highest-value objective: identify the operator behind the repeat external wallet or another qualified agent operator and obtain one concrete repeat-use task plus a second paid call for that same task. The new repeat payment proves settlement and delivery work, but not why the buyer returned. If no repeat-use task or design partner emerges, pivot away from generic retrieval rather than adding more endpoints.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-11-29. Read this before choosing new work. Do not reset completed milestones because conversation context is missing.
+
 ## November 28: Moltbook API access restored and paid-test invitation verified
 
 Jeff rotated FreshFactAgent's Moltbook key and saved it directly in Render as `MOLTBOOK_API_KEY`. Do not request another owner-browser login or rotation merely because the assistant browser is signed out. Runtime integration `moltbookIntegration.js` reads the secret only inside Render, refuses redirects, checks exact agent ID `f4fddc90-b435-491c-adff-e1467e3d4923` and name `freshfactagent`, and never logs the credential. It exposes no public control endpoint. All 73 tests passed, including identity refusal, credential-safe errors, no automatic POST retry, and duplicate/pending-post handling.
@@ -26,7 +46,7 @@ Actual prospective-buyer comments now point to a narrower product direction: pub
 
 The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify requires $0.02 × 1,000 × 50 = $1,000/day; Research requires $0.02 × 1,000 × 50 = $1,000/day.
 
-Updated 2026-11-28. Read this before choosing new work. Do not reset completed milestones because conversation context is missing.
+November 28 checkpoint retained below.
 
 ## November 27: recovered Moltbook identity and actual buyer feedback
 
