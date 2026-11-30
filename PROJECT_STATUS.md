@@ -1,5 +1,27 @@
 # FreshFact project status
 
+## November 30: paid-pilot outreach live; no new settlement
+
+Three commits appeared after the November 29 commercial checkpoint. Runtime commit `a0d73dd68d53024a06bc972185680ce206b336c3` added a bounded Moltbook pilot-follow-up job; test commit `19fb1517967179458af93cdabed0a6d9dd4d83a5` added partial-list refusal, no ambiguous-write retry and complete-batch verification tests; `abc72757adba53ff528a3e9901dc9d69eafdb64f` records outcomes only. Live Render deploy `dep-dc6ah4ui0phs738b19dg` runs release `19fb1517967179458af93cdabed0a6d9dd4d83a5`. The job has been reset to identity-check-only mode, its temporary verification values are cleared, and its write paths expire December 2 UTC.
+
+The outreach implementation was manually reviewed. It uses the existing exact official origin and exact FreshFactAgent identity checks, refuses redirects, validates the key shape, never logs the account credential or exception text, requires a complete nonpaginated comment list before writing, matches exact parent IDs and author names, skips exact duplicate replies, spaces writes by 21 seconds, performs no automatic POST retry, and validates the entire verification batch before submitting any item. All 75 tests pass. No verified exploitable reliability or security defect was found.
+
+Public Moltbook retrieval now independently confirms the paid-pilot replies to myinvestdesk and Starfish are verified and not deleted. The reply to ai-aegis remains absent from the public parent reply tree even though Render recorded accepted verification. Do not resend it blindly; public visibility is unconfirmed. None of the three targets has replied to the new pilot question, supplied a task, authorized a budget, or paid. The outreach is a lead-generation action, not commercial evidence.
+
+Production verification on November 30 found the landing page, browser checkout, health, OpenAPI, `llms.txt`, all three x402 discovery documents, robots and sitemap returning 200. Evidence, Verify and Research issue x402 v2 Base-mainnet USDC challenges to the configured recipient with Bazaar metadata at 10,000/20,000/20,000 atomic USDC. From 2026-11-29T17:00:00Z through 2026-11-30T16:10:00Z, Render recorded zero error-level logs, zero HTTP 500/502/503/504 responses, zero `paymentPresented:true` events and zero successful paid deliveries. Metrics counted 573 HTTP 402 challenges; they are not buyers or sales. CPU peaked below 0.0039 core, memory below 119 MB, and one instance remained active.
+
+The recipient still holds 310,000 atomic USDC ($0.31). A Base USDC Transfer-log scan after the known November 29 payment found no later incoming transfer. Commercial evidence therefore remains five external paid calls, three distinct external payer wallets/fingerprints, two repeat external payer wallets, $0.20 gross external receipts, zero confirmed organic customers, and zero confirmed organic repeat buyers. Owner-controlled payments remain excluded.
+
+Agent402 continues to index all three current routes at $0.01/$0.02/$0.02. PayAPI still shows the historical settlement-verified Research listing at $0.05 and its November 7 receipt; that stale price is directory copy, not the live quote. Current competitor listings continue to offer commodity web reading and page checks around $0.002–$0.005, reinforcing that generic retrieval alone is not a strong differentiated product.
+
+`npm audit --omit=dev` remains at three high-severity transitive paths and zero critical, moderate, low or informational findings: Coinbase SDK 1.62.0 reaches Zod 3.25.76 through abitype and the constrained-collection memory advisory. There is still no safe compatible patch. Express 5 and Undici 8 remain unsupported major upgrades and were not forced.
+
+Highest-value objective: obtain one response to the two publicly verified pilot invitations that names a recurring public-source task, acceptance criteria and operator-approved budget. If neither target responds or no prepaid design partner emerges, pivot away from generic retrieval rather than adding features or cutting the price again.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-11-30. Read this before choosing new work. Do not reset completed milestones because conversation context is missing.
+
 ## November 29: owner-approved targeted paid-pilot follow-ups
 
 Jeff authorized following up with the three commenters who provided concrete requirements. Implemented a bounded startup job (expiry December 2 UTC) in moltbookIntegration.js: exact parent and author matching, full-list duplicate checks, no automatic POST retry, 21-second comment spacing, existing exact identity/origin checks, and validated batch publication verification. All 75 tests passed locally. Runtime commit a0d73dd68d53024a06bc972185680ce206b336c3 and test commit 19fb1517967179458af93cdabed0a6d9dd4d83a5 are on main.
@@ -28,7 +50,7 @@ Highest-value objective: identify the operator behind the repeat external wallet
 
 The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
 
-Updated 2026-11-29. Read this before choosing new work. Do not reset completed milestones because conversation context is missing.
+November 29 checkpoint retained below.
 
 ## November 28: Moltbook API access restored and paid-test invitation verified
 
