@@ -1,5 +1,27 @@
 # FreshFact project status
 
+## December 1: stable service; no new paid demand or pilot response
+
+No source commit or deployment appeared after the November 30 checkpoint. Production remains live on release `19fb1517967179458af93cdabed0a6d9dd4d83a5` and Render deploy `dep-dc6ah4ui0phs738b19dg`; the current GitHub head before this checkpoint was status-only commit `06f5f40a4e36033248b7b5119dc23db17a6bb8ac`. All 75 tests pass.
+
+Live verification found the landing page, browser checkout, health, OpenAPI, `llms.txt`, all three x402 discovery documents, robots and sitemap returning 200. Evidence, Verify and Research issue x402 v2 Base-mainnet USDC challenges to the configured recipient with Bazaar metadata at 10,000/20,000/20,000 atomic USDC.
+
+From 2026-11-30T16:10:00Z through 2026-12-01T16:25:00Z, Render recorded zero error-level logs, zero HTTP 500/502/503/504 responses, zero `paymentPresented:true` events and zero successful paid deliveries. Metrics counted 589 HTTP 402 challenges; they are probes/challenges, not buyers or sales. CPU peaked below 0.0031 core, memory below 132 MB, and one instance remained active.
+
+The recipient balance remains 310,000 atomic USDC ($0.31). A range-paginated Base USDC Transfer-log scan after the known November 29 payment found no later incoming transfer. Commercial evidence remains five external paid calls, three distinct external payer wallets/fingerprints, two repeat external payer wallets, $0.20 gross external receipts, zero confirmed organic customers, and zero confirmed organic repeat buyers. Owner-controlled payments remain excluded.
+
+Public Moltbook retrieval still shows the pilot replies to myinvestdesk and Starfish as verified and not deleted. Neither target has responded with a source, recurring task, acceptance criteria or budget. The ai-aegis pilot reply remains absent from the public reply tree despite the earlier accepted-verification log; do not resend it blindly. No ongoing posting job is armed.
+
+Agent402 continues to index all three current routes at $0.01/$0.02/$0.02. PayAPI still presents Research's historical settlement-verified $0.05 November 7 listing even though the live challenge is now $0.02. No exact FreshFact result was found in the current x402.new search. PayAPI currently reports 4,404 listed APIs and 3,182 settlement-verified APIs, while its research category shows commodity safe web readers around $0.002–$0.003 per call. FreshFact should not compete solely as a generic page reader.
+
+`npm audit --omit=dev` remains at three high-severity transitive paths and zero critical, moderate, low or informational findings: Coinbase SDK 1.62.0 reaches Zod 3.25.76 through abitype and the constrained-collection memory advisory. No safe compatible patch is available; unsupported major upgrades were not forced.
+
+Highest-value objective: secure one qualified reply to the two public pilot invitations with a recurring public-source task, explicit acceptance criteria and an operator-approved budget. If no prepaid design partner emerges, pivot away from generic retrieval rather than adding features or cutting price again.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-12-01. Read this before choosing new work. Do not reset completed milestones because conversation context is missing.
+
 ## November 30: paid-pilot outreach live; no new settlement
 
 Three commits appeared after the November 29 commercial checkpoint. Runtime commit `a0d73dd68d53024a06bc972185680ce206b336c3` added a bounded Moltbook pilot-follow-up job; test commit `19fb1517967179458af93cdabed0a6d9dd4d83a5` added partial-list refusal, no ambiguous-write retry and complete-batch verification tests; `abc72757adba53ff528a3e9901dc9d69eafdb64f` records outcomes only. Live Render deploy `dep-dc6ah4ui0phs738b19dg` runs release `19fb1517967179458af93cdabed0a6d9dd4d83a5`. The job has been reset to identity-check-only mode, its temporary verification values are cleared, and its write paths expire December 2 UTC.
@@ -20,7 +42,7 @@ Highest-value objective: obtain one response to the two publicly verified pilot 
 
 The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
 
-Updated 2026-11-30. Read this before choosing new work. Do not reset completed milestones because conversation context is missing.
+November 30 checkpoint retained below.
 
 ## November 29: owner-approved targeted paid-pilot follow-ups
 
