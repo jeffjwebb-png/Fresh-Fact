@@ -1,5 +1,23 @@
 # FreshFact project status
 
+## December 2: patched WebSocket advisory; no new paid demand
+
+No source commit or deployment appeared after the December 1 checkpoint before this run. A newly published `ws` denial-of-service advisory expanded `npm audit --omit=dev` from three to nine reported high-severity dependency paths even though the application code was unchanged. FreshFact now overrides every transitive `ws` copy to patched version 8.23.1. Commits `49823e9de2972d826a34fce1faab943cb141d663` and `a13977f4d944ccec5d65dcde3b2d4cffbcbbc66d` record the manifest and lockfile change. The audit is back to three high-severity transitive Zod/abitype paths and zero critical, moderate, low or informational findings; the remaining Coinbase SDK path still has no safe compatible fix. All 75 tests pass.
+
+Render deploy `dep-dc847sfjg0as73dave7g` is live on release `a13977f4d944ccec5d65dcde3b2d4cffbcbbc66d`. Production health reports Evidence, Verify and Research active. The landing page and buyer checkout are available; the checkout shows $0.01 USDC on Base mainnet, installed-wallet connection, Coinbase Wallet and MetaMask handoff links, and an exact 10,000-atomic-unit authorization notice. An unpaid Evidence request still reaches the x402 payment-required boundary. The dependency-only release does not alter prices, recipient, OpenAPI, `llms.txt`, catalog or Bazaar metadata.
+
+From 2026-12-01T16:25:00Z through 2026-12-02T16:12:00Z, Render recorded zero error-level logs, zero HTTP 500/502/503/504 responses, zero `paymentPresented:true` events and zero successful paid deliveries. Metrics counted 582 HTTP 402 challenges; they are probes/challenges, not buyers or sales. CPU peaked below 0.0033 core, memory below 127 MB, and one instance remained active.
+
+No new settlement or buyer was verified. The last independently checked recipient balance remains 310,000 atomic USDC ($0.31). Commercial evidence therefore remains five external paid calls, three distinct external payer wallets/fingerprints, two repeat external payer wallets, $0.20 gross external receipts, zero confirmed organic customers, and zero confirmed organic repeat buyers. Owner-controlled payments remain excluded.
+
+No qualified design-partner response, recurring public-source task, acceptance criteria or operator-approved budget was found. The owner has also rejected speculative contractor bid monitoring and abandoned-cart recovery as weak or already commoditized ideas. Do not build another generic service from assumption alone.
+
+Highest-value objective: obtain one evidence-backed buyer problem from an identifiable agent operator or developer who can authorize a paid pilot, including the exact recurring task, current workaround, acceptance criteria and budget. If that cannot be obtained, recommend winding down or pivoting FreshFact instead of extending generic retrieval.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-12-02. Read this before choosing new work. Do not reset completed milestones because conversation context is missing.
+
 ## December 1: stable service; no new paid demand or pilot response
 
 No source commit or deployment appeared after the November 30 checkpoint. Production remains live on release `19fb1517967179458af93cdabed0a6d9dd4d83a5` and Render deploy `dep-dc6ah4ui0phs738b19dg`; the current GitHub head before this checkpoint was status-only commit `06f5f40a4e36033248b7b5119dc23db17a6bb8ac`. All 75 tests pass.
@@ -20,7 +38,7 @@ Highest-value objective: secure one qualified reply to the two public pilot invi
 
 The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
 
-Updated 2026-12-01. Read this before choosing new work. Do not reset completed milestones because conversation context is missing.
+December 1 checkpoint retained below.
 
 ## November 30: paid-pilot outreach live; no new settlement
 
