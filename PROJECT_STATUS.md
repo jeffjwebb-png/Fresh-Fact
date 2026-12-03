@@ -1,5 +1,25 @@
 # FreshFact project status
 
+## December 3: new external Research payment settled and delivered
+
+No source commit or runtime deployment appeared after the December 2 checkpoint. Production remains live on Render deploy `dep-dc847sfjg0as73dave7g` at release `a13977f4d944ccec5d65dcde3b2d4cffbcbbc66d`.
+
+One new independently funded Research call settled and delivered successfully at 2026-12-03T01:40:28Z (December 2 at 5:40:28 PM Pacific). Render logged `POST /api/research` HTTP 200 with `paymentPresented:true`, `deliverySucceeded:true`, duration 774 ms and new payer fingerprint `92e06655bbd4d0da`. Base transaction `0x2a01a905fbc7e9a95561e505b32eb9440206667650aeaf2331df7c5e52a86823` transferred 20,000 atomic USDC ($0.02) from new external wallet `0xeda6e1203f26d0e68a0d57c10317ae03a093d776` to FreshFact's configured recipient. The transfer is final, uses native Base USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, and exactly matches the delivery timestamp. The payer identity, discovery source and use case are unknown, so this is verified external paid usage but not proof of an organic customer.
+
+One earlier Research request at 2026-12-02T20:10:04Z presented a payment header but returned HTTP 400 with no delivery; it produced no verified settlement or revenue and is not counted as a sale. Commercial totals, excluding all owner-controlled tests, are now six external paid calls, four distinct external payer wallets/fingerprints, two repeat external payer wallets, $0.22 gross external receipts, zero confirmed organic customers and zero confirmed organic repeat buyers.
+
+From 2026-12-02T16:17:10Z through 2026-12-03T16:16:00Z, Render recorded zero error-level logs and zero HTTP 500/502/503/504 responses. Metrics counted 572 HTTP 402 challenges; these are probes or payment boundaries, not buyers or sales. CPU peaked below 0.0038 core, memory below 131 MB and one instance remained active. The successful Research call independently confirms that x402 settlement and paid delivery still work after the WebSocket dependency patch.
+
+Fresh production checks found the landing page, browser checkout, health, OpenAPI, `llms.txt`, x402 discovery documents, catalog, robots and sitemap available. Evidence still reaches the Base-mainnet USDC x402 payment boundary. A clean install passes all 75 tests. `npm audit --omit=dev` reports three high-severity transitive Coinbase SDK/abitype/Zod paths and zero critical, moderate, low or informational findings; no safe compatible fix is available.
+
+Agenstry now publicly indexes FreshFact from Coinbase facilitator discovery, but its copy says “from $0.0500 per call” and omits current per-endpoint prices. Live prices remain authoritative at $0.01 for Evidence and $0.02 for Verify and Research. The listing proves discovery presence, not demand or a sale.
+
+Highest-value objective: identify the operator or recurring task behind the new payer, or obtain another paid call tied to a named repeat-use task. The new delivery is the strongest current demand signal, but product-market fit still requires knowing why someone paid and whether they return.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-12-03. Read this before choosing new work. Do not reset completed milestones because conversation context is missing.
+
 ## December 2: patched WebSocket advisory; no new paid demand
 
 No source commit or deployment appeared after the December 1 checkpoint before this run. A newly published `ws` denial-of-service advisory expanded `npm audit --omit=dev` from three to nine reported high-severity dependency paths even though the application code was unchanged. FreshFact now overrides every transitive `ws` copy to patched version 8.23.1. Commits `49823e9de2972d826a34fce1faab943cb141d663` and `a13977f4d944ccec5d65dcde3b2d4cffbcbbc66d` record the manifest and lockfile change. The audit is back to three high-severity transitive Zod/abitype paths and zero critical, moderate, low or informational findings; the remaining Coinbase SDK path still has no safe compatible fix. All 75 tests pass.
@@ -16,7 +36,7 @@ Highest-value objective: obtain one evidence-backed buyer problem from an identi
 
 The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
 
-Updated 2026-12-02. Read this before choosing new work. Do not reset completed milestones because conversation context is missing.
+December 2 checkpoint retained below.
 
 ## December 1: stable service; no new paid demand or pilot response
 
