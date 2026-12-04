@@ -1,5 +1,23 @@
 # FreshFact project status
 
+## December 4: dependency audit cleared; no new paid delivery
+
+No source or status commit appeared after the December 3 checkpoint before this run. FreshFact's existing semver ranges now resolve Coinbase CDP SDK 1.64.0, abitype 1.3.0, Zod 4.6.7, direct Undici 6.29.2 and Cheerio's transitive Undici 7.30.5. Lockfile-only commit `fee43e8e5c3bb4b61394afa2386b021e6186eab5` records the upgrade. It removes four duplicate dependency copies and reduces `npm audit --omit=dev` from three high-severity findings to zero known vulnerabilities. All 75 tests pass, including actual x402 middleware tests for unpaid, invalid, failed-settlement and paid Evidence, Verify and Research requests.
+
+Render deploy `dep-dc9eul95efls738g131g` completed successfully and is live on release `fee43e8e5c3bb4b61394afa2386b021e6186eab5`. The build independently reported zero vulnerabilities. Post-deploy logs contain zero error-level entries and zero HTTP 500/502/503/504 responses. Health reports Evidence, Verify and Research active on the new release. The landing page, browser checkout, OpenAPI, `llms.txt`, x402 discovery documents and catalog remain available, and Evidence still reaches the x402 payment-required boundary. Prices remain $0.01 for Evidence and $0.02 for Verify and Research; Base USDC recipient and Bazaar metadata are unchanged.
+
+From 2026-12-03T16:20:00Z through 2026-12-04T16:45:00Z, Render recorded zero error-level logs, zero HTTP 500/502/503/504 responses and zero `paymentPresented:true` events. Metrics counted 596 HTTP 402 challenges; they are probes or payment boundaries, not buyers or sales. CPU peaked below 0.0034 core, memory below 117 MB and one instance remained active.
+
+A fresh Base USDC recipient scan found no incoming transfer after the December 3 automated-buyer payment. Commercial evidence therefore remains six external paid calls, four distinct external payer wallets/fingerprints, two repeat external payer wallets, $0.22 gross external receipts, zero identified organic customers and zero identified organic repeat buyers. All owner-controlled tests remain excluded.
+
+Discovery remains present but third-party pricing is stale. PayAPI still publishes the settlement-verified November 7 Research receipt at its historical $0.05 price, and Agenstry still shows its November 7 $0.05 snapshot. Those pages prove listings exist but do not represent the live $0.02 quote or new demand. Current PayAPI intelligence listings also show numerous research, safe-reader, verification and data products at roughly $0.001–$0.01, reinforcing that Wikipedia-only Research should not be expanded speculatively.
+
+Highest-value objective: obtain a second paid call from the December 3 automated buyer or an identifiable operator task that explains why it selected Research. If neither repeat usage nor an operator-defined paid workflow appears, pivot away from generic retrieval rather than adding another endpoint.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-12-04. Read this before choosing new work. Do not reset completed milestones because conversation context is missing.
+
 ## December 3: new external Research payment settled and delivered
 
 No source commit or runtime deployment appeared after the December 2 checkpoint. Production remains live on Render deploy `dep-dc847sfjg0as73dave7g` at release `a13977f4d944ccec5d65dcde3b2d4cffbcbbc66d`.
@@ -18,7 +36,7 @@ Highest-value objective: identify the operator or recurring task behind the new 
 
 The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
 
-Updated 2026-12-03. Read this before choosing new work. Do not reset completed milestones because conversation context is missing.
+December 3 checkpoint retained below.
 
 ## December 2: patched WebSocket advisory; no new paid demand
 
