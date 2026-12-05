@@ -1,5 +1,23 @@
 # FreshFact project status
 
+## December 5: traffic diagnosis live; substantive requests still do not pay
+
+Pull request #6 merged as runtime commit `0655322f7064b8f1b56b5cfc39142568a71183e4` and Render deploy `dep-dc9os7s9v7es73f1dacg` completed successfully. The release adds privacy-preserving request attribution intended to distinguish empty discovery POSTs from requests containing an actual URL, query, claim or source set. Manual security review found no raw IP, full user-agent, body, query text, source URL or payment-signature logging; caller fingerprints are daily, process-scoped HMAC groupings and are not identities. Self-declared traffic labels remain untrusted. All 78 tests pass, and `npm audit --omit=dev` reports zero known vulnerabilities.
+
+Production health reports Evidence, Verify and Research active on release `0655322f7064b8f1b56b5cfc39142568a71183e4`. The landing page, ordinary-browser checkout, OpenAPI, `llms.txt`, x402 discovery documents and catalog are available. The checkout offers installed-wallet connection plus Coinbase Wallet and MetaMask handoffs. Evidence still reaches an x402 v2 payment boundary quoting 10,000 atomic USDC ($0.01) on Base mainnet; Verify and Research remain 20,000 atomic USDC ($0.02). The recipient address and Bazaar metadata are unchanged.
+
+From 2026-12-04T16:53:30Z through 2026-12-05T16:20:00Z, Render recorded zero error-level logs, zero HTTP 500/502/503/504 responses and zero `paymentPresented:true` events. Metrics counted 618 HTTP 402 challenges. CPU peaked below 0.0044 core, memory below 156 MB and one instance remained active.
+
+New telemetry from the post-deploy window 2026-12-05T04:09:10Z through 2026-12-05T16:20:00Z recorded 312 paid-route 402 challenges. Of those, 194 were empty POST discovery probes and 118 contained a task-shaped input. The substantive inputs came from approximately 98 daily process-scoped caller groups, not verified people or wallets. Research accounted for 90 substantive challenges, Evidence 28 and Verify zero. No request presented payment and no paid delivery occurred. These data establish that some automated callers reach the payment boundary with nonempty tasks; they do not establish buyer identity, willingness to pay, abandoned-cart intent or organic demand.
+
+A fresh Base recipient scan found no USDC transfer after the December 3 automated-buyer Research settlement. Commercial evidence therefore remains six external paid calls, four distinct external payer wallets/fingerprints, two repeat external payer wallets, $0.22 gross external receipts, zero identified organic customers and zero identified organic repeat buyers. All owner-controlled tests remain excluded.
+
+The new evidence argues against investing further in Verify, which received no substantive request in the observed window. Research has the strongest task-level interest but still produced no payment. Highest-value objective: obtain a second paid Research call from the December 3 automated buyer or an operator-defined recurring task showing why Wikipedia passages with provenance are worth paying for. If neither repeat payment nor a named task appears, pivot away from generic retrieval rather than lowering price or adding endpoints.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-12-05. December 4 checkpoints are retained below.
+
 ## December 4 evening: diagnose unpaid traffic before changing price
 
 Owner explicitly requested execution of the traffic diagnosis plan. Added privacy-preserving request telemetry: daily, process-scoped HMAC caller and user-agent fingerprints; request IDs joining rejection events; coarse self-declared client family; referrer origin only; and input-shape booleans distinguishing empty discovery POSTs from requests containing a query, claim or source URLs. No raw IPs, full user-agent strings, request bodies, source URLs or payment signatures are added to logs. Fingerprints are approximate network/client groupings, not identities, and cannot be compared across UTC days or process epochs. Client and internal-check labels are untrusted hints, not grounds for automatically excluding traffic.
