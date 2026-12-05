@@ -2,6 +2,8 @@ const { normalizePlaygroundPayment } = require("./paymentClientCompatibility");
 const { sendCheckoutPage } = require("./checkoutPage");
 const express = require("express");
 const crypto = require("crypto");
+const { createRequestTelemetry } = require("./requestTelemetry");
+const requestTelemetry = createRequestTelemetry();
 const dns = require("dns").promises;
 const net = require("net");
 const { Agent } = require("undici");
@@ -472,17 +474,20 @@ async function start() {
 
   app.use((req, res, next) => {
     const started = Date.now();
+    req.telemetryRequestId = crypto.randomUUID();
 
     res.on("finish", () => {
       console.log(
         JSON.stringify({
           type: "request",
+          requestId: req.telemetryRequestId,
           method: req.method,
           path: req.path,
           status: res.statusCode,
           durationMs: Date.now() - started,
           at: new Date().toISOString(),
           ...paymentTelemetry(req, res.statusCode),
+          ...requestTelemetry(req),
         })
       );
     });
@@ -903,7 +908,7 @@ ${baseUrl}/.well-known/x402-catalog.json
           if (typeof quote.error === "string" && /^[a-zA-Z0-9_ .:-]{1,160}$/.test(quote.error)) rejectionReason = quote.error;
         } catch { /* The original payment challenge remains authoritative. */ }
         if (req.get("PAYMENT-SIGNATURE") || req.get("X-PAYMENT")) {
-          console.log(JSON.stringify({ type: "payment_rejected", path: req.path, reason: rejectionReason || "unspecified", at: new Date().toISOString() }));
+          console.log(JSON.stringify({ type: "payment_rejected", requestId: req.telemetryRequestId, path: req.path, reason: rejectionReason || "unspecified", at: new Date().toISOString() }));
         }
         return originalJson({ ...PAYMENT_QUOTE, ...(rejectionReason ? { paymentError: rejectionReason } : {}) });
       }
