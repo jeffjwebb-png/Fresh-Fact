@@ -1,5 +1,15 @@
 # FreshFact project status
 
+## December 4 evening: diagnose unpaid traffic before changing price
+
+Owner explicitly requested execution of the traffic diagnosis plan. Added privacy-preserving request telemetry: daily, process-scoped HMAC caller and user-agent fingerprints; request IDs joining rejection events; coarse self-declared client family; referrer origin only; and input-shape booleans distinguishing empty discovery POSTs from requests containing a query, claim or source URLs. No raw IPs, full user-agent strings, request bodies, source URLs or payment signatures are added to logs. Fingerprints are approximate network/client groupings, not identities, and cannot be compared across UTC days or process epochs. Client and internal-check labels are untrusted hints, not grounds for automatically excluding traffic.
+
+All 78 tests pass locally, including the three new telemetry tests and existing x402 settlement/delivery tests. Deployment and production telemetry validation must still be confirmed after this commit.
+
+Historical logs cannot retroactively supply missing caller or input-shape fields. Earlier 402 totals are request counts, not unique buyers or abandoned purchases. A sampled evening log shows repeated Research POST challenges with no payment submitted and reads of discovery/API documentation; it does not establish caller intent or attribution. Future analysis should group by fingerprintDay, fingerprintEpoch and callerFingerprint, separate empty POSTs from substantive inputs, and trace paymentPresented/deliverySucceeded plus correlated payment_rejected events. Mark our own production probes with X-FreshFact-Traffic: internal-check and User-Agent: FreshFactDiagnostics/1.0, and retain exact probe timestamps to exclude only known checks.
+
+Independent-purchase observation is still incomplete: this session has not arranged or observed a new independent buyer. The December 3 checkpoint retains the previously verified external Research settlement; do not call a simulated middleware test or an owner-funded payment an independent customer test. Do not promise diagnosis of remote wallet funding, spend permissions or operator intent from server logs alone.
+
 ## December 4: dependency audit cleared; no new paid delivery
 
 No source or status commit appeared after the December 3 checkpoint before this run. FreshFact's existing semver ranges now resolve Coinbase CDP SDK 1.64.0, abitype 1.3.0, Zod 4.6.7, direct Undici 6.29.2 and Cheerio's transitive Undici 7.30.5. Lockfile-only commit `fee43e8e5c3bb4b61394afa2386b021e6186eab5` records the upgrade. It removes four duplicate dependency copies and reduces `npm audit --omit=dev` from three high-severity findings to zero known vulnerabilities. All 75 tests pass, including actual x402 middleware tests for unpaid, invalid, failed-settlement and paid Evidence, Verify and Research requests.
