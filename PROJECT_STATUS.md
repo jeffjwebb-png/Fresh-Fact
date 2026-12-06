@@ -1,5 +1,25 @@
 # FreshFact project status
 
+## December 6: full-day telemetry confirms a conversion problem, not an outage
+
+No source commit or runtime deployment appeared after the December 5 checkpoint. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. A fresh clean install passes all 78 tests, including paid delivery and failed-settlement cases for all three products. `npm audit --omit=dev` reports zero known vulnerabilities across 213 production dependencies.
+
+Live checks on December 6 confirmed health reports Evidence, Verify and Research active. The landing page, normal-browser checkout, OpenAPI, `llms.txt`, all x402 discovery documents, catalog, robots and sitemap are available. The checkout continues to quote $0.01 USDC on Base mainnet and offers installed-wallet, Coinbase Wallet and MetaMask routes. Evidence reaches the x402 payment boundary; live discovery continues to advertise $0.01 Evidence and $0.02 Verify/Research with the configured recipient and Bazaar metadata.
+
+From 2026-12-05T16:20:00Z through 2026-12-06T16:35:00Z, Render recorded zero error-level logs, zero HTTP 500/502/503/504 responses and zero `paymentPresented:true` events. CPU peaked below 0.0053 core, memory below 114 MB and one instance remained active. The 639 HTTP 402 challenges split into 395 empty POST discovery probes and 244 requests containing task-shaped inputs, from approximately 206 daily process-scoped caller groups. Those groupings are not identities and may merge or split actual callers.
+
+Research received 179 substantive challenges, Evidence 65 and Verify zero. No payment was presented and no paid delivery occurred. Two approximate caller groups generated 123 and 61 total challenges, mostly empty probes; no substantive group submitted more than five tasks. The evidence therefore does not show a large abandoned-cart buyer or one blocked high-volume customer. It shows broad low-depth probing and some real tasks that stop before authorization.
+
+A fresh Base USDC recipient scan found no incoming transfer after the December 3 automated-buyer Research settlement. Commercial evidence remains six external paid calls, four distinct external payer wallets/fingerprints, two repeat external payer wallets, $0.22 gross external receipts, zero identified organic customers and zero identified organic repeat buyers. All owner-controlled tests remain excluded.
+
+Distribution remains present but inconsistent: PayAPI still displays the settlement-verified November 7 Research listing at its historical $0.05 quote while the live endpoint now asks $0.02. Agent Economy Report lists the host as new and 100% available but shows no current revenue signal. FreshFact's own discovery metadata is current; the stale third-party price is a marketplace-distribution issue, not a payment-service defect.
+
+Highest-value objective: correct or refresh the stale external Research listing, then obtain one repeat paid Research call tied to a named recurring task. Do not invest further in Verify, add endpoints or cut the live price while Verify has zero substantive use and Research's problem is unproven value rather than technical access. If the corrected listing and continued substantive traffic still produce no repeat payment, pivot away from generic Wikipedia retrieval.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-12-06. December 5 and earlier checkpoints are retained below.
+
 ## December 5: traffic diagnosis live; substantive requests still do not pay
 
 Pull request #6 merged as runtime commit `0655322f7064b8f1b56b5cfc39142568a71183e4` and Render deploy `dep-dc9os7s9v7es73f1dacg` completed successfully. The release adds privacy-preserving request attribution intended to distinguish empty discovery POSTs from requests containing an actual URL, query, claim or source set. Manual security review found no raw IP, full user-agent, body, query text, source URL or payment-signature logging; caller fingerprints are daily, process-scoped HMAC groupings and are not identities. Self-declared traffic labels remain untrusted. All 78 tests pass, and `npm audit --omit=dev` reports zero known vulnerabilities.
