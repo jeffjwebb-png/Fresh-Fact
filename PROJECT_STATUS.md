@@ -1,5 +1,23 @@
 # FreshFact project status
 
+## December 7: service healthy; one malformed paid attempt and no new settlement
+
+No source commit or runtime deployment appeared after the December 6 checkpoint. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. A clean test run passes all 78 tests, including unpaid, invalid, failed-settlement and paid cases for Evidence, Verify and Research. `npm audit --omit=dev` reports zero known vulnerabilities across 213 production dependencies.
+
+Live checks on December 7 confirmed the landing page, normal-browser checkout, health, OpenAPI, `llms.txt`, all x402 discovery documents, catalog, robots and sitemap are available. Health reports Evidence, Verify and Research active. All three routes return x402 v2 challenges with Bazaar metadata, native USDC on Base mainnet, the configured recipient and the intended prices: $0.01 Evidence and $0.02 Verify/Research.
+
+From 2026-12-06T16:35:00Z through 2026-12-07T16:55:00Z, Render recorded zero error-level logs and zero HTTP 500/502/503/504 responses. CPU peaked below 0.0042 core, measured memory peaked below 169 MB and one instance remained active. The 650 HTTP 402 challenges split into 410 empty POST discovery probes and 240 requests containing task-shaped inputs, from approximately 207 daily process-scoped caller groups. Those privacy-preserving groupings are not identities and may merge or split actual callers.
+
+One request presented a payment header on `HEAD /api/evidence`, but the unsupported method correctly returned 405 and `deliverySucceeded:false`. No matching Base USDC settlement occurred, so this is a malformed paid attempt, not a sale or revenue. A fresh recipient scan found no incoming transfer after the December 3 Research settlement. Commercial evidence remains six external paid calls, four distinct external payer wallets, two repeat external payer wallets, $0.22 gross external receipts, zero identified organic customers and zero identified organic repeat buyers. All owner-controlled tests remain excluded.
+
+PayAPI still returns two searchable FreshFact listings, but both expose historical verification prices: $0.03 for Verify and $0.05 for Research, while the live routes now quote $0.02. Current settlement-verified Wikipedia and lightweight research competitors in the same catalogue commonly list between $0.002 and $0.01, with some richer multi-source products at $0.02-$0.03. This does not prove price elasticity, but it means the stale third-party quotes materially misrepresent FreshFact before a buyer reaches the live 402.
+
+Highest-value objective: correct the existing PayAPI listings rather than create duplicates, then run a short conversion test for one repeat paid Research task. The public listing form explicitly rejects duplicate products, so correction requires the existing listing owner or marketplace support path. Do not add endpoints or invest further in Verify. If accurate listings and continued task-shaped traffic still produce no repeat payment, pivot away from generic Wikipedia retrieval toward a specific recurring workflow with a named buyer and measurable time savings.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-12-07. December 6 and earlier checkpoints are retained below.
+
 ## December 6: full-day telemetry confirms a conversion problem, not an outage
 
 No source commit or runtime deployment appeared after the December 5 checkpoint. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. A fresh clean install passes all 78 tests, including paid delivery and failed-settlement cases for all three products. `npm audit --omit=dev` reports zero known vulnerabilities across 213 production dependencies.
