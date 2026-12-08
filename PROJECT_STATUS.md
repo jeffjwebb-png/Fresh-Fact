@@ -1,5 +1,25 @@
 # FreshFact project status
 
+## December 8: marketplace price correction requested; no new payment
+
+No source commit or runtime deployment appeared after the December 7 checkpoint. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. All 78 tests pass, including actual x402 unpaid, invalid, failed-settlement and paid cases for all three products. `npm audit --omit=dev` reports zero known vulnerabilities across 213 production dependencies.
+
+Live checks on December 8 confirmed the landing page, normal-browser checkout, health, OpenAPI, `llms.txt`, all x402 discovery documents, catalog, robots and sitemap are available. Evidence, Verify and Research report active. Their unpaid responses remain x402 v2 with Bazaar metadata, native USDC on Base mainnet, the configured recipient and the intended prices: $0.01 Evidence and $0.02 Verify/Research.
+
+From 2026-12-07T16:55:00Z through 2026-12-08T16:18:00Z, Render recorded zero error-level logs and zero HTTP 500/502/503/504 responses. CPU peaked below 0.0035 core, measured memory peaked below 124 MB and one instance remained active. The 706 HTTP 402 challenges split into 476 empty POST discovery probes and 230 requests containing task-shaped inputs, from approximately 201 daily process-scoped caller groups. Research received 169 substantive challenges, Evidence 60 and Verify one; no substantive caller group submitted more than three tasks. These groupings are approximate, not verified identities.
+
+No request presented a payment and no paid delivery occurred. A fresh Base USDC recipient scan still found no incoming transfer after the December 3 Research settlement. Commercial evidence remains six external paid calls, four distinct external payer wallets, two repeat external payer wallets, $0.22 gross external receipts, zero identified organic customers and zero identified organic repeat buyers. All owner-controlled tests remain excluded.
+
+PayAPI's public search still showed historical verification prices: $0.03 for Verify and $0.05 for Research, while the live routes quote $0.02. The original submission emails identify Chet Parker as the reply contact. On December 8, a factual correction request was sent in the existing Research submission thread asking PayAPI to refresh both existing listings from their live 402 challenges, preserve the historical verification receipts and avoid duplicate listings. The sent Gmail message ID is `1a256755db440132`. No fee, listing resubmission, credential change or commercial claim was made.
+
+FreshFact is independently visible in additional directories: Kertivo currently reports FreshFact Research up with 100% availability, Agenstry shows zero observed invocations in the last 24 hours and seven days, and 402registry's November snapshot is stale because it claims discovery assets that production now serves. These are distribution and uptime signals, not sales.
+
+Highest-value objective: obtain confirmation that PayAPI corrected the public prices, then measure whether accurate discovery produces one repeat paid Research task. Do not invest further in Verify or add another generic endpoint. If accurate listings plus continued substantive Research traffic still produce no repeat payment, pivot away from Wikipedia-only retrieval toward a named recurring workflow with a known buyer and measurable time savings.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-12-08. December 7 and earlier checkpoints are retained below.
+
 ## December 7: service healthy; one malformed paid attempt and no new settlement
 
 No source commit or runtime deployment appeared after the December 6 checkpoint. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. A clean test run passes all 78 tests, including unpaid, invalid, failed-settlement and paid cases for Evidence, Verify and Research. `npm audit --omit=dev` reports zero known vulnerabilities across 213 production dependencies.
