@@ -1,5 +1,25 @@
 # FreshFact project status
 
+## December 9: production healthy; accurate listing request still pending
+
+No source commit or runtime deployment appeared after the December 8 checkpoint. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. All 78 tests pass, including actual x402 unpaid, invalid, failed-settlement and paid cases for all three products. `npm audit --omit=dev` reports zero known vulnerabilities.
+
+Live checks on December 9 confirmed the landing page, ordinary-browser checkout, health, OpenAPI, `llms.txt`, `/.well-known/x402`, `/.well-known/x402.json`, `/.well-known/x402-catalog.json`, robots and sitemap are available. Evidence, Verify and Research remain active. Their unpaid responses still issue x402 v2 challenges with Bazaar metadata, native USDC on Base mainnet, the configured recipient and exact prices of $0.01 Evidence and $0.02 Verify/Research.
+
+From 2026-12-08T16:18:00Z through 2026-12-09T16:50:00Z, Render recorded zero error-level logs and zero HTTP 5xx responses. CPU peaked below 0.0040 core, measured memory peaked below 105 MB and one instance remained active. Application telemetry recorded 760 HTTP 402 challenges: 522 empty POST discovery probes and 238 requests containing task-shaped inputs, across approximately 580 daily process-scoped caller groups. The task-shaped requests split into Research 175, Evidence 62 and Verify one. These privacy-preserving groups are approximate and are not verified people or buyers.
+
+No request presented a successful payment and no paid delivery occurred in the window. A fresh Base USDC recipient scan still found no incoming transfer after the December 3 Research settlement. Commercial evidence therefore remains six external paid calls, four distinct external payer wallets, two repeat external payer wallets and $0.22 gross external receipts, but zero identified organic customers and zero identified organic repeat buyers. All owner-controlled tests remain excluded.
+
+PayAPI still exposes the historical verification receipts and prices: $0.03 for Verify and $0.05 for Research, while both live routes now quote $0.02. No reply has arrived to the December 8 correction request. The existing listings remain live and settlement-verified, so no duplicate submission or additional paid verification was made.
+
+No verified reliability, security or dependency defect was found, so changing runtime code would add risk without addressing the commercial blocker. The evidence continues to favor a product-positioning pivot if accurate marketplace distribution does not produce repeat use: Wikipedia-only Research is attracting unpaid task-shaped requests but has not produced a repeat paid task since its price reduction.
+
+Highest-value objective: get PayAPI to refresh the two existing listings to the live $0.02 prices, then measure one short conversion window for a repeat paid Research task. If the marketplace remains stale after a reasonable support interval, use a free direct-developer distribution route rather than paying for another verification. If accurate distribution still yields no repeat purchase, pivot away from Wikipedia-only retrieval toward a named recurring workflow with a known buyer and measurable time savings.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-12-09. December 8 and earlier checkpoints are retained below.
+
 ## December 8: marketplace price correction requested; no new payment
 
 No source commit or runtime deployment appeared after the December 7 checkpoint. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. All 78 tests pass, including actual x402 unpaid, invalid, failed-settlement and paid cases for all three products. `npm audit --omit=dev` reports zero known vulnerabilities across 213 production dependencies.
