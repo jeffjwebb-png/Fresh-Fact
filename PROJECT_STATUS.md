@@ -1,5 +1,25 @@
 # FreshFact project status
 
+## December 10: marketplace follow-up sent; new selector advisory contained
+
+No source commit or runtime deployment appeared after the December 9 checkpoint. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. All 78 tests pass, including actual x402 unpaid, invalid, failed-settlement and paid cases for Evidence, Verify and Research.
+
+Live checks on December 10 confirmed the landing page, ordinary-browser checkout, health, OpenAPI, `llms.txt`, `/.well-known/x402`, `/.well-known/x402.json`, `/.well-known/x402-catalog.json`, robots and sitemap are available. All three unpaid routes still return x402 v2 challenges with Bazaar metadata, native USDC on Base mainnet, the configured recipient and exact prices of $0.01 Evidence and $0.02 Verify/Research.
+
+From 2026-12-09T16:50:00Z through 2026-12-10T16:45:00Z, Render recorded zero error-level logs and zero HTTP 5xx responses. CPU peaked below 0.0044 core, measured memory peaked below 113 MB and one instance remained active. Application telemetry recorded 750 HTTP 402 challenges: 516 empty POST discovery probes and 234 requests containing task-shaped inputs, across approximately 559 daily process-scoped caller groups. The task-shaped requests split into Research 174, Evidence 58 and Verify two. These privacy-preserving groups are approximate and are not verified people or buyers.
+
+No request presented a payment and no paid delivery occurred in the window. A fresh Base USDC recipient scan still found no incoming transfer after the December 3 Research settlement. Commercial evidence remains six external paid calls, four distinct external payer wallets, two repeat external payer wallets and $0.22 gross external receipts, but zero identified organic customers and zero identified organic repeat buyers. All owner-controlled tests remain excluded.
+
+The production dependency audit now reports four moderate paths rooted in newly published `css-what` selector-parser advisories through Cheerio. FreshFact uses only fixed, source-controlled selectors; request bodies and fetched pages cannot supply CSS selectors, so the reported selector injection and deeply nested selector paths are not reachable through the service's current input boundary. npm offers no compatible update: its proposed remediation is a semver-major downgrade from Cheerio 1.2.0 to 0.22.0, and a dry run makes no supported change. Forcing `css-what` 8.1.0 would put Cheerio's transitive dependencies outside their declared compatibility ranges. No dependency change was made; retain the current lockfile and adopt the first supported upstream patch after tests pass.
+
+PayAPI still displays historical verification prices of $0.03 for Verify and $0.05 for Research while both live routes quote $0.02. No reply arrived to the December 8 correction request. A single factual follow-up was sent in the existing submission thread on December 10, asking PayAPI to refresh the existing listings from the live 402 metadata while preserving the historical verification receipts and avoiding duplicates. The sent Gmail message ID is `1a260dc9f9ede664`. No fee, new verification payment or credential change was authorized.
+
+Highest-value objective: obtain PayAPI's price correction, then measure one short conversion window for a repeat paid Research task. If accurate marketplace distribution still produces no repeat purchase, pivot away from Wikipedia-only Research toward a named recurring workflow with a known buyer and measurable time savings rather than adding another generic endpoint.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-12-10. December 9 and earlier checkpoints are retained below.
+
 ## December 9: production healthy; accurate listing request still pending
 
 No source commit or runtime deployment appeared after the December 8 checkpoint. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. All 78 tests pass, including actual x402 unpaid, invalid, failed-settlement and paid cases for all three products. `npm audit --omit=dev` reports zero known vulnerabilities.
