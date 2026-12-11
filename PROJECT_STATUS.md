@@ -1,5 +1,27 @@
 # FreshFact project status
 
+## December 11: PayAPI prices corrected; clean conversion window begins
+
+No source commit or runtime deployment appeared after the December 10 checkpoint. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. All 78 tests pass, including actual x402 unpaid, invalid, failed-settlement and paid cases for Evidence, Verify and Research.
+
+Live checks on December 11 confirmed the landing page, ordinary-browser checkout, health, OpenAPI, `llms.txt`, `/.well-known/x402`, `/.well-known/x402.json`, `/.well-known/x402-catalog.json`, robots and sitemap are available. All three unpaid routes continue to issue x402 v2 challenges with Bazaar metadata, native USDC on Base mainnet, the configured recipient and exact prices of $0.01 Evidence and $0.02 Verify/Research.
+
+From 2026-12-10T16:45:00Z through 2026-12-11T16:10:00Z, Render recorded zero error-level logs and zero HTTP 5xx responses. CPU peaked below 0.0038 core, measured memory peaked below 110 MB and one instance remained active. Application telemetry recorded 731 HTTP 402 challenges: 504 empty POST discovery probes and 227 requests containing task-shaped inputs, across approximately 566 daily process-scoped caller groups. The task-shaped requests split into Research 165, Evidence 61 and Verify one. These privacy-preserving groups are approximate and are not verified people or buyers.
+
+No request presented a payment and no paid delivery occurred in the window. A fresh Base USDC recipient scan still found no incoming transfer after the December 3 Research settlement. Commercial evidence remains six external paid calls, four distinct external payer wallets, two repeat external payer wallets and $0.22 gross external receipts, but zero identified organic customers and zero identified organic repeat buyers. All owner-controlled tests remain excluded.
+
+PayAPI has now corrected both existing FreshFact listings from their live 402 metadata. Verify and Research each display a current price range of $0.02-$0.02, while their historical on-chain verification receipts remain attached. This resolves the stale-price distribution blocker without a duplicate listing, new verification payment, fee or credential change. No email reply was received, but the public catalogue data confirms the requested correction took effect.
+
+The dependency audit still reports four moderate paths rooted in `css-what` through Cheerio. FreshFact continues to use only fixed source-controlled selectors, so request bodies and fetched pages cannot supply the vulnerable selector input. npm still offers no supported compatible remediation; its proposed semver-major Cheerio downgrade is not safe for production. The full suite passes, and no dependency change was made.
+
+The corrected PayAPI listings start a defined seven-day conversion window ending December 18. The success condition is at least one new independent paid Research task followed by a repeat from the same external payer. Unpaid challenges, owner tests and marketplace verification receipts do not satisfy it. If the condition is not met, the evidence favors pivoting away from Wikipedia-only Research toward a named recurring workflow with an identifiable buyer and measurable time savings.
+
+Highest-value objective: obtain one independent repeat paid Research task during the corrected-listing window. Do not lower the live price, add another generic endpoint or buy distribution while the first accurate-marketplace test is running.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-12-11. December 10 and earlier checkpoints are retained below.
+
 ## December 10: marketplace follow-up sent; new selector advisory contained
 
 No source commit or runtime deployment appeared after the December 9 checkpoint. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. All 78 tests pass, including actual x402 unpaid, invalid, failed-settlement and paid cases for Evidence, Verify and Research.
