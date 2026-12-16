@@ -1,5 +1,27 @@
 # FreshFact project status
 
+## December 16: corrected-listing day five; product-value concern strengthens
+
+No source commit or runtime deployment appeared after the December 15 checkpoint. The only newer GitHub commit is the status-only December 15 record. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. All 78 tests pass, including actual x402 unpaid, invalid, failed-settlement and paid cases for Evidence, Verify and Research.
+
+Live checks on December 16 confirmed the landing page, ordinary-browser checkout, health, OpenAPI, `llms.txt`, `/.well-known/x402`, `/.well-known/x402.json`, `/.well-known/x402-catalog.json`, robots and sitemap are available. Evidence, Verify and Research issue x402 v2 challenges with Bazaar metadata, native USDC on Base mainnet, the configured recipient and exact prices of $0.01/$0.02/$0.02. Every unpaid route again returned only `{"error":"Payment required"}` and no billable output.
+
+From 2026-12-15T16:48:00Z through 2026-12-16T16:52:00Z, Render recorded zero error-level logs and zero HTTP 5xx responses. CPU peaked below 0.0205 core, measured memory peaked below 145 MB and one instance remained active. Five HTTP 499 responses were client-closed requests, not server failures. Application telemetry recorded 799 HTTP 402 challenges: 569 empty POST discovery probes and 230 requests containing task-shaped inputs, across approximately 823 daily process-scoped caller groups. The task-shaped requests split into Research 166, Evidence 63 and Verify one. These privacy-preserving groups are approximate and are not verified people or buyers.
+
+No payment was presented and no paid delivery occurred. A read-only native Base USDC Transfer-log scan over the most recent 49,000 blocks found no incoming transfer to FreshFact's recipient after the December 15 checkpoint. The last verified settlement remains the December 3 Research payment. Commercial evidence remains six external paid calls, four distinct external payer wallets, two repeat external payer wallets and $0.22 gross external receipts, but zero identified organic customers and zero identified organic repeat buyers. All owner-controlled tests remain excluded.
+
+PayAPI continues to expose both FreshFact listings at the correct $0.02 price and marks both settlement-verified. Its current listing also says buyers without crypto wallets can use PayAPI's own card-funded agents. That additional payment path is a useful distribution improvement, but it has not produced a FreshFact authorization or delivery. It weakens wallet availability as the sole explanation for non-conversion and leaves product differentiation or buyer spending policy as the stronger blockers.
+
+The dependency audit remains at four moderate paths rooted in `css-what` through Cheerio. FreshFact supplies only fixed source-controlled selectors, all tests pass, and npm still offers only an unsafe semver-major Cheerio downgrade rather than a supported patch. No dependency or runtime change was made.
+
+The corrected-listing conversion window remains open through December 18. Five full days have now produced 1,159 task-shaped requests and zero payment presentations. Research still attracts the most task-shaped traffic, but the evidence increasingly favors a pivot away from undifferentiated Wikipedia retrieval if the defined success condition is not met.
+
+Highest-value objective: obtain one new independent paid Research task followed by a repeat from the same external payer before December 18. Do not lower the price, add another generic endpoint or buy distribution during the final controlled days. If the condition is not met, pivot toward one named recurring workflow with a known buyer and measurable time savings.
+
+The $1,000/day goal remains a target, not a forecast: Evidence requires $0.01 × 1,000 customers × 100 calls/day = $1,000/day; Verify or Research requires $0.02 × 1,000 customers × 50 calls/day = $1,000/day.
+
+Updated 2026-12-16. December 15 and earlier checkpoints are retained below.
+
 ## December 15: corrected-listing day four; demand signal still does not convert
 
 No source commit or runtime deployment appeared after the December 14 checkpoint. The only newer GitHub commit is the status-only December 14 record. Production remains live on Render deploy `dep-dc9os7s9v7es73f1dacg` at runtime release `0655322f7064b8f1b56b5cfc39142568a71183e4`. All 78 tests pass, including actual x402 unpaid, invalid, failed-settlement and paid cases for Evidence, Verify and Research.
