@@ -16,11 +16,15 @@
     "@x402/svm": "2.32.0",
     "cheerio": "^1.0.0",
     "express": "^4.21.2",
+    "pg": "^8.23.1",
     "undici": "^6.29.0"
   },
   "overrides": {
     "follow-redirects": "1.16.2",
     "qs": "6.17.0",
     "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
   }
 }
