@@ -1,5 +1,6 @@
 const { normalizePlaygroundPayment } = require("./paymentClientCompatibility");
 const { sendCheckoutPage } = require("./checkoutPage");
+const { createCredits } = require("./creditRoutes");
 const express = require("express");
 const crypto = require("crypto");
 const { createRequestTelemetry } = require("./requestTelemetry");
@@ -172,6 +173,11 @@ function toIsoOrNull(value) {
 
 function paymentTelemetry(req, statusCode) {
   if (!PAID_PATHS.has(req.path)) return {};
+  if (req.creditContext || req.creditPayment) return {
+    paymentPresented: true,
+    paymentMethod: "credits",
+    deliverySucceeded: Boolean(req.creditPayment) && statusCode >= 200 && statusCode < 300,
+  };
 
   const encoded = req.get("PAYMENT-SIGNATURE") || req.get("X-PAYMENT");
   if (!encoded) return { paymentPresented: false };
@@ -319,6 +325,7 @@ async function fetchPublicText(initialUrl) {
 
 async function start() {
   const { load } = await import("cheerio");
+  const credits = await createCredits({ purchasesEnabled: evidenceEnabled, verifyPayPal: true });
 
   const { paymentMiddleware, x402ResourceServer } =
     await import("@x402/express");
@@ -521,13 +528,15 @@ async function start() {
     }
     res.set("Access-Control-Allow-Origin", "*");
     res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.set("Access-Control-Allow-Headers", "Content-Type, PAYMENT-SIGNATURE, X-PAYMENT");
-    res.set("Access-Control-Expose-Headers", "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE");
+    res.set("Access-Control-Allow-Headers", "Content-Type, PAYMENT-SIGNATURE, X-PAYMENT, X-FreshFact-Key, Authorization, Idempotency-Key");
+    res.set("Access-Control-Expose-Headers", "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-FreshFact-Credits-Remaining, X-FreshFact-Credits-Cost, X-FreshFact-Replayed");
     if (req.method === "OPTIONS") return res.status(204).end();
     next();
   });
 
   app.use(express.json({ limit: "16kb", type: "application/json" }));
+  credits.mount(app);
+  app.use(credits.authenticate);
 
   app.use((error, req, res, next) => {
     if (error instanceof SyntaxError && error.status === 400 && "body" in error) {
@@ -606,7 +615,8 @@ async function start() {
   <p>Audit-ready web evidence for AI agents.</p>
   <p>Give FreshFact a public URL and receive the exact normalized text an agent saw, citation-ready section offsets and hashes, source provenance, retrieval time, freshness signals and a unique receipt ID.</p>
   <p class="price">${evidenceEnabled ? "$0.01 USDC per request on Base." : "Purchases paused during quality review."}</p>
-  ${evidenceEnabled ? '<p><a href="/checkout">Buy an Evidence Receipt with a Base wallet</a></p>' : ""}
+  ${credits.available ? '<p><a href="/credits">Buy API credits with PayPal: 200 for $5 or 500 for $10</a></p>' : ""}
+  ${evidenceEnabled ? '<p><a href="/checkout/usdc">Buy an Evidence Receipt with a Base wallet</a></p>' : ""}
 
   <h2>Paid endpoint</h2>
   <pre>GET ${baseUrl}/api/evidence?url=https%3A%2F%2Fexample.com</pre>
@@ -637,8 +647,10 @@ async function start() {
   });
 
   app.get("/checkout", (req, res) => {
+    if (credits.available) return res.redirect(302, "/credits");
     return sendCheckoutPage(res, { payTo, evidenceEnabled });
   });
+  app.get("/checkout/usdc", (req, res) => sendCheckoutPage(res, { payTo, evidenceEnabled }));
 
   app.get("/health", (req, res) => {
     res.json({
@@ -649,6 +661,9 @@ async function start() {
       evidenceStatus: evidenceEnabled ? "active" : "paused",
       verifyStatus: productsEnabled ? "active" : "paused",
       researchStatus: productsEnabled ? "active" : "paused",
+      creditsStatus: credits.available ? "active" : "unavailable",
+      creditPaymentMode: credits.mode,
+      paypalStatus: credits.paypalStatus,
       release: process.env.RENDER_GIT_COMMIT || "local",
       timestamp: new Date().toISOString(),
     });
@@ -669,6 +684,8 @@ GET ${baseUrl}/api/evidence?url=<public-http-or-https-url>&maxChars=30000
 
 Price: $0.01 USDC
 Network: Base mainnet (eip155:8453)
+
+${credits.available ? "Prepaid alternative: buy 200 credits for $5 or 500 for $10 at " + baseUrl + "/credits. Evidence costs 1 credit; Verify and Research cost 2 credits when active. Send X-FreshFact-Key and a unique Idempotency-Key (16–80 letters, numbers, hyphens or underscores). Reuse the same ID for an identical retry; the saved result is returned without another debit. Never combine a credit key with a USDC payment header. GET /api/credits/balance checks remaining credits. Keep keys private and save a backup before paying." : ""}
 
 ${productsEnabled ? "Available: POST /api/verify ($0.02) accepts claim and urls; POST /api/research ($0.02) accepts query." : "Planned, unavailable for purchase:"} Verify finds related passages in supplied public pages; Research searches English Wikipedia. Neither is a truth verdict.
 
@@ -866,6 +883,19 @@ ${baseUrl}/.well-known/x402-catalog.json
       delete document.paths["/api/verify"];
       delete document.paths["/api/research"];
     }
+    if (credits.available) {
+      document.components.securitySchemes.freshfactCredits = { type: "apiKey", in: "header", name: "X-FreshFact-Key",
+        description: "Prepaid credit key from /credits. Also provide an Idempotency-Key unique to this operation; reuse only for retries of identical input." };
+      for (const [path, methods] of Object.entries(document.paths)) {
+        for (const operation of Object.values(methods)) {
+          operation.security.push({ freshfactCredits: [] });
+          operation["x-credit-cost"] = path === "/api/evidence" ? 1 : 2;
+          operation.parameters = [...(operation.parameters || []), { name: "Idempotency-Key", in: "header", required: false,
+            description: "Required with credits: 16–80 letters, numbers, hyphens or underscores. Retrying identical input with the same ID returns the saved result without another debit.", schema: { type: "string", minLength: 16, maxLength: 80 } }];
+        }
+      }
+      document["x-prepaid-credits"] = { checkout: "/credits", config: "/api/credits/config", balance: "/api/credits/balance", packs: [{ credits: 200, usd: "5.00" }, { credits: 500, usd: "10.00" }] };
+    }
     res.json(document);
   });
 
@@ -881,6 +911,7 @@ ${baseUrl}/.well-known/x402-catalog.json
     asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     network: "eip155:8453",
     paymentHeader: "PAYMENT-SIGNATURE",
+    ...(credits.available ? { prepaidCredits: { checkout: "/credits", keyHeader: "X-FreshFact-Key", requestIdHeader: "Idempotency-Key" } } : {}),
     discovery: {
       llms: "/llms.txt",
       openapi: "/openapi.json",
@@ -953,6 +984,8 @@ ${baseUrl}/.well-known/x402-catalog.json
     paidPaths: PAID_PATHS,
     prepare: preparePaidResponse,
   }));
+  // Debit and save the prepared result together; credit requests do not settle USDC.
+  app.use(credits.deliver);
 
   // The private test uses the actual Evidence deliverable and payment scheme,
   // without publishing its access URL through Bazaar discovery.
@@ -1182,3 +1215,4 @@ start().catch((error) => {
 
   process.exit(1);
 });
+

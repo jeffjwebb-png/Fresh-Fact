@@ -32,6 +32,7 @@ function requestKey(req) {
 
 function isUnpaidEmptyPost(req) {
   if (req.method !== "POST") return false;
+  if (req.creditContext) return false;
 
   const payment = typeof req.get === "function"
     ? req.get("PAYMENT-SIGNATURE") || req.get("X-PAYMENT")
@@ -115,3 +116,4 @@ function createPreflightGate({
 }
 
 module.exports = { PreflightError, createPreflightGate, requestKey, isUnpaidEmptyPost };
+
